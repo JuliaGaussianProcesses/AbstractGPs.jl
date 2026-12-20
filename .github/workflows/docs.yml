@@ -29,4 +29,4 @@ jobs:
         uses: TuringLang/actions/DocsDocumenter@main
         with:
           julia-version: '1.10'
-          navbar-url: https://raw.githubusercontent.com/JuliaGaussianProcesses/.github/refs/heads/main/DocumenterNavbar/JuliaGPNavbar.html
+          add-navbar: 'false'
