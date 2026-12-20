@@ -16,17 +16,21 @@ concurrency:
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
   docs:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Build and deploy Documenter.jl docs
+      - uses: actions/checkout@v6
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: '1.10'
+      - uses: julia-actions/cache@v3
+      - name: Install dependencies
+        run: julia --color=yes --project=docs/ -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()'
+      - name: Build and deploy
         env:
           GKSwstype: nul # turn off GR's interactive plotting for notebooks
-        uses: TuringLang/actions/DocsDocumenter@main
-        with:
-          julia-version: '1.10'
-          add-navbar: 'false'
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DOCUMENTER_KEY: ${{ secrets.DOCUMENTER_KEY }}
+        run: julia --color=yes --project=docs/ docs/make.jl
