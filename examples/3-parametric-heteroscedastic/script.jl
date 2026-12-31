@@ -67,7 +67,7 @@ end;
 # We optimise the hyperparameters using initializations close to the values that the observations were generated with.
 flat_θ_init = flat_θ + 0.01 * randn(length(flat_θ))
 result = optimize(
-    Optim.only_fg!(objective_and_gradient),
+    Optim.NLSolversBase.only_fg!(objective_and_gradient),
     flat_θ_init,
     LBFGS(;
         alphaguess=Optim.LineSearches.InitialStatic(; scaled=true),

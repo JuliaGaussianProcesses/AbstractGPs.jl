@@ -239,7 +239,9 @@ function optimize_loss(loss, θ_init; optimizer=default_optimizer, maxiter=1_000
         end
     end
 
-    result = optimize(Optim.only_fg!(fg!), θ_flat_init, optimizer, options; inplace=false)
+    result = optimize(
+        Optim.NLSolversBase.only_fg!(fg!), θ_flat_init, optimizer, options; inplace=false
+    )
 
     return unflatten(result.minimizer), result
 end
