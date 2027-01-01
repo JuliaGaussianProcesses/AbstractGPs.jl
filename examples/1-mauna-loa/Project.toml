@@ -10,10 +10,10 @@ Zygote = "e88e6eb3-aa80-5325-afca-941959d7151f"
 
 [compat]
 AbstractGPs = "0.5"
-CSV = "0.9, 0.10"
+CSV = "0.9, 0.10, 1.3"
 DataFrames = "1"
 Literate = "2"
-Optim = "1"
+Optim = "1, 2.3"
 ParameterHandling = "0.4, 0.5"
 Plots = "1"
 Zygote = "0.6, 0.7"
