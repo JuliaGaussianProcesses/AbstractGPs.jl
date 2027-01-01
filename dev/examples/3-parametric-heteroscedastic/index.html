@@ -62,7 +62,8 @@ result = optimize(
     Iterations:    10
     f(x) calls:    13
     ∇f(x) calls:   11
-</code></pre><p>The optimal model parameters are:</p><pre><code class="language-julia hljs">θ_final = unflatten(result.minimizer)</code></pre><pre><code class="nohighlight hljs">(s = 0.3851439868309652, l = 2.334274807376808, σ² = 0.08082582089918736)</code></pre><p>We compute the posterior GP with these optimal model parameters:</p><pre><code class="language-julia hljs">fx_final = build_gpx(θ_final, x)
+    ∇f(x)ᵀv calls: 0
+</code></pre><p>The optimal model parameters are:</p><pre><code class="language-julia hljs">θ_final = unflatten(result.minimizer)</code></pre><pre><code class="nohighlight hljs">(s = 0.3851439868309595, l = 2.334274807376802, σ² = 0.08082582089918738)</code></pre><p>We compute the posterior GP with these optimal model parameters:</p><pre><code class="language-julia hljs">fx_final = build_gpx(θ_final, x)
 f_post = posterior(fx_final, y);</code></pre><p>We visualize the results with <a href="https://github.com/JuliaGaussianProcesses/AbstractGPsMakie.jl">AbstractGPsMakie</a>:</p><pre><code class="language-julia hljs">using CairoMakie.Makie.ColorSchemes: Set1_4
 
 with_theme(
@@ -93,14 +94,14 @@ Status &#96;~/work/AbstractGPs.jl/AbstractGPs.jl/examples/3-parametric-heterosce
   &#91;99985d1d&#93; AbstractGPs v0.5.26 &#96;/home/runner/work/AbstractGPs.jl/AbstractGPs.jl#main&#96;
   &#91;7834405d&#93; AbstractGPsMakie v0.2.9
 ⌃ &#91;13f3f980&#93; CairoMakie v0.13.10
-⌅ &#91;ec8451be&#93; KernelFunctions v0.10.67
+  &#91;ec8451be&#93; KernelFunctions v0.11.5
   &#91;98b081ad&#93; Literate v2.21.1
-⌅ &#91;429524aa&#93; Optim v1.13.3
+  &#91;429524aa&#93; Optim v2.3.2
   &#91;2412ca09&#93; ParameterHandling v0.5.0
   &#91;e88e6eb3&#93; Zygote v0.7.25
   &#91;37e2e46d&#93; LinearAlgebra
   &#91;9a3f8284&#93; Random
-Info Packages marked with ⌃ and ⌅ have new versions available. Those with ⌃ may be upgradable, but those with ⌅ are restricted by compatibility constraints from upgrading. To see why use &#96;status --outdated&#96;
+Info Packages marked with ⌃ have new versions available and may be upgradable.
 </pre>
 To reproduce this notebook's package environment, you can
 <a href="./Manifest.toml">
@@ -123,4 +124,4 @@ Threads: 1 default, 0 interactive, 1 GC &#40;on 4 virtual cores&#41;
 Environment:
   JULIA_LOAD_PATH &#61; :/home/runner/.julia/packages/JuliaGPsDocs/7M86H/src
 </pre>
-</details><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../2-deep-kernel-learning/">« Deep Kernel Learning with Lux</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Thursday 31 December 2026 16:11">Thursday 31 December 2026</span>. Using Julia version 1.10.14.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+</details><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../2-deep-kernel-learning/">« Deep Kernel Learning with Lux</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 1 January 2027 22:16">Friday 1 January 2027</span>. Using Julia version 1.10.14.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
